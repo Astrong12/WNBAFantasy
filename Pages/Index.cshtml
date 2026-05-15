@@ -1,0 +1,93 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="p-5 mb-5 bg-dark text-white rounded-4 shadow text-center">
+    <h1 class="display-3 fw-bold mb-3">WNBA Fantasy Tracker</h1>
+    <p class="lead mb-4">Build your roster, manage teams, scout free agents, and track fantasy dominance.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a class="btn btn-primary btn-lg px-4" asp-page="./Players/Index">View Players</a>
+        <a class="btn btn-outline-light btn-lg px-4" asp-page="./FantasyTeams/Index">View Fantasy Teams</a>
+    </div>
+</div>
+
+<h3 class="text-center mb-3">League Overview</h3>
+
+<div class="row g-3 mb-5">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Players</h6>
+                <h2 class="fw-bold">@Model.TotalPlayers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Fantasy Teams</h6>
+                <h2 class="fw-bold">@Model.TotalTeams</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Top Scorer</h6>
+                <h5 class="fw-bold">@($"{Model.TopPlayer?.PlayerName} ({Model.TopPlayer?.FantasyPoints} pts)")</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Free Agents</h6>
+                <h5 class="fw-bold">@Model.FreeAgents</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<h3 class="text-center mb-3">This Week's Matchups</h3>
+
+<div class="row g-3 mb-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Ballin Sneaks</h5>
+                <h2 class="fw-bold">132</h2>
+                <p class=text-muted>VS</p>
+                <h5>Sky Dreams</h5>
+                <h2 class="fw-bold">128</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Team A</h5>
+                <h2 class="fw-bold">120</h2>
+                <p class=text-muted>VS</p>
+                <h5>Team B</h5>
+                <h2 class="fw-bold">115</h2>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text-center mb-3">League Leaderboard</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+                @foreach (var team in Model.TopTeams)
+                {
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
+                        <span>@team.TeamName</span>
+                        <strong>@team.TotalFantasyScore pts</strong>
+                    </div>
+                }
+        </div>
+    </div>

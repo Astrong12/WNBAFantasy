@@ -1,0 +1,130 @@
+@page
+@model WNBAFantasy.Pages.FantasyTeams.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="text-center mb-4">
+    Edit Fantasy Team
+</h1>
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <form method="post">
+
+                    <input type="hidden"
+                           asp-for="FantasyTeam.FantasyTeamID" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <div class="form-group mb-4">
+
+                        <label asp-for="FantasyTeam.TeamName"
+                               class="control-label fw-bold">
+
+                            Team Name
+
+                        </label>
+
+                        <input asp-for="FantasyTeam.TeamName"
+                               class="form-control" />
+
+                        <span asp-validation-for="FantasyTeam.TeamName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group mb-4">
+
+                        <label asp-for="FantasyTeam.OwnerName"
+                               class="control-label fw-bold">
+
+                            Owner Name
+
+                        </label>
+
+                        <input asp-for="FantasyTeam.OwnerName"
+                               class="form-control" />
+
+                        <span asp-validation-for="FantasyTeam.OwnerName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group mb-4">
+
+                        <label asp-for="FantasyTeam.WeeklyScore"
+                               class="control-label fw-bold">
+
+                            Weekly Score
+
+                        </label>
+
+                        <input asp-for="FantasyTeam.WeeklyScore"
+                               class="form-control" />
+
+                        <span asp-validation-for="FantasyTeam.WeeklyScore"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group mb-4">
+
+                        <label asp-for="FantasyTeam.TotalFantasyScore"
+                               class="control-label fw-bold">
+
+                            Total Fantasy Score
+
+                        </label>
+
+                        <input asp-for="FantasyTeam.TotalFantasyScore"
+                               class="form-control" />
+
+                        <span asp-validation-for="FantasyTeam.TotalFantasyScore"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex gap-3">
+
+                        <input type="submit"
+                               value="Save Changes"
+                               class="btn btn-primary px-4" />
+
+                        <a asp-page="./Index"
+                           class="btn btn-outline-secondary">
+
+                            Back to List
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

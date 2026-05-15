@@ -1,0 +1,117 @@
+@page
+@model WNBAFantasy.Pages.FantasyTeams.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1 class="mb-4">@Model.FantasyTeam.TeamName</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <h4 class="text-muted mb-4">
+            Managed by @Model.FantasyTeam.OwnerName
+        </h4>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-body text-center">
+                        <h6 class="text-muted">Weekly Score</h6>
+                        <h2 class="text-primary fw-bold">
+                            @Model.FantasyTeam.WeeklyScore
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-warning">
+                    <div class="card-body text-center">
+                        <h6 class="text-muted">Total Fantasy Score</h6>
+                        <h2 class="text-warning fw-bold">
+                            @Model.FantasyTeam.TotalFantasyScore
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<h3 class="mb-3">Team Roster</h3>
+<div class="row g-3 mb-4">
+
+    @if (Model.FantasyTeam.Players != null && Model.FantasyTeam.Players.Any())
+    {
+        @foreach (var player in Model.FantasyTeam.Players)
+        {
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @player.PlayerName
+                        </h5>
+
+                        <p class="text-muted mb-2">
+                            @player.WNBATeam - @player.Position
+                        </p>
+
+                        <div class="mb-2">
+
+                            <span class="badge bg-primary">
+                                @player.PointsPerGame PPG
+                            </span>
+
+                            <span class="badge bg-success">
+                                @player.ReboundsPerGame RPG
+                            </span>
+
+                            <span class="badge bg-info text-dark">
+                                @player.AssistsPerGame APG
+                            </span>
+
+                        </div>
+
+                        <h4 class="text-warning fw-bold">
+                            @player.FantasyPoints FP
+                        </h4>
+
+                        @if (player.InjuryStatus == "Injured")
+                        {
+                            <span class="badge bg-danger">
+                                Injured
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                Healthy
+                            </span>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-secondary">
+                No players have been added to this fantasy team yet.
+            </div>
+        </div>
+    }
+
+</div>
+
+    <a asp-page="./Edit" asp-route-id="@Model.FantasyTeam.FantasyTeamID">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

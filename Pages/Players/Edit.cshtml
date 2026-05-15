@@ -1,0 +1,217 @@
+@page
+@model WNBAFantasy.Pages.Players.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="text-center mb-4">Edit Player</h1>
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <form method="post">
+                    <input type="hidden" asp-for="Player.PlayerID" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.PlayerName" class="control-label">
+                                    Player Name
+                                </label>
+
+                                <input asp-for="Player.PlayerName" class="form-control" />
+
+                                <span asp-validation-for="Player.PlayerName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.WNBATeam" class="control-label">
+                                    WNBA Team
+                                </label>
+
+                                <input asp-for="Player.WNBATeam" class="form-control" />
+
+                                <span asp-validation-for="Player.WNBATeam" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.Position" class="control-label">
+                                    Position
+                                </label>
+
+                                <input asp-for="Player.Position" class="form-control" />
+
+                                <span asp-validation-for="Player.Position" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.PointsPerGame" class="control-label">
+                                    Points Per Game (PPG)
+                                </label>
+
+                                <input asp-for="Player.PointsPerGame" class="form-control" />
+
+                                <span asp-validation-for="Player.PointsPerGame" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.ReboundsPerGame" class="control-label">
+                                    Rebounds Per Game (RPG)
+                                </label>
+
+                                <input asp-for="Player.ReboundsPerGame" class="form-control" />
+
+                                <span asp-validation-for="Player.ReboundsPerGame" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.AssistsPerGame" class="control-label">
+                                    Assists Per Game (APG)
+                                </label>
+
+                                <input asp-for="Player.AssistsPerGame" class="form-control" />
+
+                                <span asp-validation-for="Player.AssistsPerGame" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.StealsPerGame" class="control-label">
+                                    Steals Per Game (SPG)
+                                </label>
+
+                                <input asp-for="Player.StealsPerGame" class="form-control" />
+
+                                <span asp-validation-for="Player.StealsPerGame" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.ThreePointersMade" class="control-label">
+                                    Three Pointers Made
+                                </label>
+
+                                <input asp-for="Player.ThreePointersMade" class="form-control" />
+
+                                <span asp-validation-for="Player.ThreePointersMade" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Player.BlocksPerGame" class="control-label">
+                                        Blocks Per Game (BPG)
+                                    </label>
+
+                                    <input asp-for="Player.BlocksPerGame" class="form-control" />
+
+                                    <span asp-validation-for="Player.BlocksPerGame" class="text-danger"></span>
+                                </div>
+
+                            <input type="hidden" asp-for="Player.FantasyPoints" value="0" />
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Player.InjuryStatus" class="control-label">
+                                    Injury Status
+                                </label>
+
+                                <input asp-for="Player.InjuryStatus" class="form-control" />
+
+                                <span asp-validation-for="Player.InjuryStatus" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-center">
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" asp-for="Player.IsFreeAgent" />
+
+                                <label class="form-check-label" asp-for="Player.IsFreeAgent">
+                                    Is Free Agent
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Player.FantasyTeamID" class="control-label">
+                            Team Name
+                        </label>
+
+                        <select asp-for="Player.FantasyTeamID"
+                                class="form-control"
+                                asp-items="ViewBag.FantasyTeamID">
+
+                            <option value="">Free Agent</option>
+
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-3">
+
+                        <input type="submit"
+                               value="Save Changes"
+                               class="btn btn-primary px-4" />
+
+                        <a asp-page="Index" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

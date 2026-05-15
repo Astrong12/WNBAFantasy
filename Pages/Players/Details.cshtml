@@ -1,0 +1,116 @@
+@page
+@model WNBAFantasy.Pages.Players.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Player Details</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div>
+            <h4>@Model.Player.PlayerName</h4>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.PlayerName)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Player.PlayerName)
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.WNBATeam)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Player.WNBATeam)
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.Position)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Player.Position)
+                </dd>
+                <h5 class="mt-4 mb-2">Player Stats</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <h6 class="card-title">PPG</h6>
+                                <h3>@Model.Player.PointsPerGame</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <h6 class="card-title">RPG</h6>
+                                <h3>@Model.Player.ReboundsPerGame</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <h6 class="card-title">APG</h6>
+                                <h3>@Model.Player.AssistsPerGame</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <h6 class="card-title">SPG</h6>
+                                <h3>@Model.Player.StealsPerGame</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <h6 class="text-muted">Fantasy Points</h6>
+                                <h2 class="text-warning fw-bold">@Model.Player.FantasyPoints</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.InjuryStatus)
+                </dt>
+                <dd class="col-sm-10">
+                    @if (Model.Player.InjuryStatus == "Healthy")
+                    {
+                        <span class="badge bg-success">Healthy</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">@Model.Player.InjuryStatus</span>
+                    }
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.IsFreeAgent)
+                </dt>
+                <dd class="col-sm-10">
+                    @if (Model.Player.IsFreeAgent)
+                    {
+                        <span class="badge bg-success">Free Agent</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-primary">On Team</span>
+                    }
+                </dd>
+                <dt class="col-sm-2">
+                    @Html.DisplayNameFor(model => model.Player.FantasyTeam)
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Player.FantasyTeam.TeamName)
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Player.PlayerID">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

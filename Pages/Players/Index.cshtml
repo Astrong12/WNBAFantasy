@@ -1,0 +1,165 @@
+@page
+@model WNBAFantasy.Pages.Players.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>List of Players</h1>
+<p>
+    <a asp-page="./Create">Add New Player</a>
+</p>
+
+<div class="row">
+    <form class="d-flex" role="search" asp-page="./Index" method="get">
+        <div class="col-3">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input class="form-control me-2" type="search" name="CurrentSearch" value="@Model.CurrentSearch" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<hr />
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                <a asp-page="./Index" asp-route-currentSort="first_asc" asp-route-currentSearch="@Model.CurrentSearch">
+                    Player Name
+                </a>
+            </th>
+            <th>
+                WNBA Team
+            </th>
+            <th>
+                Position
+            </th>
+            <th>
+                PPG
+            </th>
+            <th>
+                RPG
+            </th>
+            <th>
+                APG
+            </th>
+            <th>
+                SPG
+            </th>
+            <th>
+                3PM
+            </th>
+            <th>
+                BPG
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-currentSort="fantasy_desc" asp-route-currentSearch="@Model.CurrentSearch">
+                    Fantasy Points
+                </a>
+            </th>
+            <th class="text-center">
+                Injury Status
+            </th>
+            <th class="text-center">
+                Is Free Agent
+            </th>
+            <th class="text-center">
+                Team Name
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Player) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WNBATeam)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Position)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PointsPerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReboundsPerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AssistsPerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StealsPerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BlocksPerGame)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ThreePointersMade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FantasyPoints)
+            </td>
+            <td class="text-center">
+                @if (item.InjuryStatus == "Healthy")
+                {
+                    <span class="badge bg-success">Healthy</span>
+                }
+                else if (item.InjuryStatus == "Injured")
+                {
+                    <span class="badge bg-danger">Injured</span>
+                }
+                else
+                {
+                    @item.InjuryStatus
+                }
+            </td>
+            <td class="text-center">
+                @if (item.IsFreeAgent)
+                {
+                    <span class="badge bg-success">Free Agent</span>
+                }
+                else
+                {
+                    <span class="badge bg-primary">On Team</span>
+                }
+            </td>
+            <td class="text-center">
+                @item.FantasyTeam?.TeamName
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.PlayerID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.PlayerID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.PlayerID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<hr />
+
+@{
+    var prevDisabled = "";
+    var nextDisabled = "";
+    if (Model.PageNum <= 1)
+    {
+        prevDisabled = "disabled";
+    }
+    if (Model.PageNum >= Model.TotalPages)
+    {
+        nextDisabled = "disabled";
+    }
+}
+<nav aria-label="Page navigation example">
+    <ul class="pagination">
+        <li class="page-item @prevDisabled"><a class="page-link" asp-page="./Index" asp-route-CurrentSort="@(Model.CurrentSort)" asp-route-PageNum="@(Model.PageNum - 1)">Previous</a></li>
+
+        <li class="page-item @nextDisabled"><a class="page-link" asp-page="./Index" asp-route-CurrentSort="@(Model.CurrentSort)" asp-route-PageNum="@(Model.PageNum + 1)">Next</a></li>
+    </ul>
+</nav>
